@@ -1,0 +1,30 @@
+package com.guimaraes.user_api.resources.infra;
+
+import com.guimaraes.user_api.services.infra.ObjectNotFoundException;
+
+import jakarta.servlet.http.HttpServletRequest;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.LocalDateTime;
+
+@RestControllerAdvice
+public class ResourceExceptionHandler {
+
+    @ExceptionHandler(ObjectNotFoundException.class)
+    public ResponseEntity<StandardError> objectNotFound(
+            ObjectNotFoundException exception,
+            HttpServletRequest request)
+    {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body( new StandardError(
+                LocalDateTime.now(),
+                exception.getMessage(),
+                HttpStatus.NOT_FOUND.value(),
+                request.getRequestURI()
+        ));
+    }
+
+}

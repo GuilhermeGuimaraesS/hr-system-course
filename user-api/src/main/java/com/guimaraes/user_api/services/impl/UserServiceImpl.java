@@ -2,6 +2,7 @@ package com.guimaraes.user_api.services.impl;
 
 
 import com.guimaraes.user_api.domain.User;
+import com.guimaraes.user_api.services.infra.ObjectNotFoundException;
 import com.guimaraes.user_api.repositories.UserRepository;
 import com.guimaraes.user_api.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +18,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User findById(Long id) {
-        return userRepository.findById(id).orElse(null);
+        return userRepository.findById(id).orElseThrow(() -> new ObjectNotFoundException("Objetc not found"));
     }
 
     @Override
