@@ -1,6 +1,5 @@
 package com.guimaraes.user_api.services.impl;
 
-
 import com.guimaraes.user_api.domain.User;
 import com.guimaraes.user_api.services.infra.ObjectNotFoundException;
 import com.guimaraes.user_api.repositories.UserRepository;
