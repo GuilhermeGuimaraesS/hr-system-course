@@ -27,7 +27,13 @@ public class UserApiApplication implements CommandLineRunner {
 						"Guilherme Guimaraes",
 						"guilherme@mail.com",
 						"123",
-						200.0)
+						200.0),
+				new User(
+						null,
+						"Emilly Sousa",
+						"emilly@mail.com",
+						"456",
+						150.0)
 		));
 	}
 }
