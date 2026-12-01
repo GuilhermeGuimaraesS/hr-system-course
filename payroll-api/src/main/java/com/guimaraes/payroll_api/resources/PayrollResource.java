@@ -1,8 +1,7 @@
 package com.guimaraes.payroll_api.resources;
 
 import com.guimaraes.payroll_api.domain.Payroll;
-import com.guimaraes.payroll_api.domain.User;
-import com.guimaraes.payroll_api.feignClients.UserFeign;
+import com.guimaraes.payroll_api.services.PayrollService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,21 +11,11 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("api/payments")
 public class PayrollResource {
 
-    private final UserFeign userFeign;
+    private final PayrollService payrollService;
 
     @GetMapping("/{workerId}")
     public ResponseEntity<Payroll> getPayment(@PathVariable Long workerId, @RequestBody Payroll payment){
 
-        User user = userFeign.findById(workerId).getBody();
-
-        return ResponseEntity.ok().body(
-                new Payroll(
-                        user.getName(),
-                        payment.getDescription(),
-                        user.getHourlyPrice(),
-                        payment.getWorkedHours(),
-                        (user.getHourlyPrice() * payment.getWorkedHours())
-                )
-        );
+        return ResponseEntity.ok().body(payrollService.getPayment(workerId, payment));
     }
 }
